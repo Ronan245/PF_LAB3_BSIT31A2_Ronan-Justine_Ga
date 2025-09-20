@@ -1,0 +1,235 @@
+@model IEnumerable<PF_LAB3_BSIT31A2_Ronan_Justine_Ga.Models.Card>
+
+@{
+    ViewData["Title"] = "Greed Island Cards";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="greed-island-header text-center">
+                <h1 class="display-4 mb-3">
+                    <i class="fas fa-gem text-warning"></i>
+                    Greed Island Cards Collection
+                    <i class="fas fa-gem text-warning"></i>
+                </h1>
+                <p class="lead">Discover the magical cards from the legendary game Greed Island!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create button -->
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <a asp-action="Create" class="btn btn-success btn-lg">
+                <i class="fas fa-plus"></i> Create New Card
+            </a>
+        </div>
+    </div>
+
+    <!-- TODO: Display cards in a responsive grid layout -->
+    <!-- INSTRUCTION: Use Bootstrap grid system to display cards in rows of 3-4 cards -->
+    <div class="row">
+        @if (Model.Any())
+        {
+            @foreach (var card in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card greed-island-card h-100 shadow-lg @(card.Rarity.ToUpper() == "SS" ? "premium-border" : "")">
+                        <!-- Simple Playing Card Header -->
+                        <div class="card-header text-white text-center">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge @GetRarityBadge(card.Rarity)">@card.Rarity</span>
+                                <span class="fw-bold">#@card.CardNumber.ToString("000")</span>
+                            </div>
+                        </div>
+
+                        <!-- TODO: Display card image with proper styling -->
+                        <!-- INSTRUCTION: Show placeholder if ImageUrl is null, otherwise show the actual image -->
+                        <div class="card-image-container">
+                            @if (!string.IsNullOrEmpty(card.ImageUrl))
+                            {
+                                <img src="@card.ImageUrl" class="card-img-top greed-card-image" alt="@card.Name" />
+                            }
+                            else
+                            {
+                                <div class="card-placeholder d-flex align-items-center justify-content-center">
+                                    <i class="fas fa-image fa-3x text-muted"></i>
+                                </div>
+                            }
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <!-- Card Name -->
+                            <h5 class="card-title text-center fw-bold mb-3">@card.Name</h5>
+                            
+                            <!-- Simple Card Details -->
+                            <div class="card-details flex-grow-1">
+                                <p class="mb-2"><strong>Character:</strong> @card.Character</p>
+                                <p class="mb-2"><strong>Type:</strong> <span class="badge @GetTypeBadge(card.Type)">@card.Type</span></p>
+                                @if (!string.IsNullOrEmpty(card.Description))
+                                {
+                                    <p class="card-text small text-muted">
+                                        @(card.Description.Length > 80 ? card.Description.Substring(0, 80) + "..." : card.Description)
+                                    </p>
+                                }
+                            </div>
+
+                            <!-- Card Action Buttons -->
+                            <div class="mt-auto pt-3 border-top">
+                                <div class="btn-group w-100" role="group">
+                                    <a asp-action="Details" asp-route-id="@card.Id" class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-eye me-1"></i>View
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@card.Id" class="btn btn-outline-warning btn-sm">
+                                        <i class="fas fa-edit me-1"></i>Update
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@card.Id" class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-trash me-1"></i>Delete
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <div class="alert alert-info">
+                    <h4>No cards found!</h4>
+                    <p>Be the first to create a Greed Island card!</p>
+                    <a asp-action="Create" class="btn btn-primary">Create First Card</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@functions {
+    // TODO: Implement helper methods for styling
+    // INSTRUCTION: Create methods that return CSS classes based on card properties
+    public string GetRarityClass(string rarity)
+    {
+        return rarity?.ToUpper() switch
+        {
+            "SS" => "bg-warning text-dark",
+            "S" => "bg-secondary text-white",
+            "A" => "bg-info text-white",
+            "B" => "bg-success text-white",
+            "C" => "bg-primary text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+
+    public string GetRarityBadge(string rarity)
+    {
+        return rarity?.ToUpper() switch
+        {
+            "SS" => "badge-warning",
+            "S" => "badge-secondary",
+            "A" => "badge-info",
+            "B" => "badge-success",
+            "C" => "badge-primary",
+            _ => "badge-light text-dark"
+        };
+    }
+
+    public string GetTypeBadge(string type)
+    {
+        return type?.ToLower() switch
+        {
+            "spell" => "badge-primary",
+            "item" => "badge-success",
+            "weapon" => "badge-danger",
+            "armor" => "badge-warning",
+            _ => "badge-secondary"
+        };
+    }
+    
+    public string GetTypeIcon(string type)
+    {
+        return type?.ToLower() switch
+        {
+            "spell" => "✨",
+            "item" => "💎",
+            "weapon" => "⚔️",
+            "armor" => "🛡️",
+            _ => "🃏"
+        };
+    }
+}
+
+<style>
+    /* TODO: Add custom CSS for Greed Island theme */
+    /* INSTRUCTION: Style the cards to look like actual Greed Island cards from the anime */
+    .greed-island-card {
+        border: 3px solid #DAA520;
+        border-radius: 15px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .greed-island-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(218, 165, 32, 0.3) !important;
+    }
+
+    .greed-card-image {
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 2px solid #DAA520;
+    }
+
+    .card-placeholder {
+        height: 200px;
+        background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+        border-bottom: 2px solid #DAA520;
+    }
+
+    .greed-island-header {
+        background: linear-gradient(135deg, #DAA520 0%, #B8860B 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 15px;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+    }
+
+    .card-image-container {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-details {
+        background: rgba(255, 255, 255, 1.0) !important;
+        color: #000000 !important;
+        padding: 1rem;
+        border-radius: 8px;
+        border-left: 4px solid #DAA520;
+    }
+    
+    .greed-island-card .card-title {
+        color: #000000 !important;
+        font-weight: bold;
+    }
+    
+    .greed-island-card .card-text {
+        color: #000000 !important;
+    }
+    
+    .greed-island-card .card-body {
+        background: rgba(255, 255, 255, 0.98) !important;
+        color: #000000 !important;
+    }
+    
+    .greed-island-card .card-details strong {
+        color: #000000 !important;
+        font-weight: bold;
+    }
+    
+    .greed-island-card .card-details p {
+        color: #000000 !important;
+    }
+</style>

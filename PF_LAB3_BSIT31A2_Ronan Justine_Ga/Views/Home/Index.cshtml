@@ -1,0 +1,94 @@
+﻿@{
+    ViewData["Title"] = "Welcome to Greed Island";
+}
+
+<div class="greed-island-home">
+    <!-- Hero Section -->
+    <div class="hero-section text-center mb-5">
+        <div class="hero-content">
+            <div class="hero-logo mb-4">
+                <i class="fas fa-gem fa-4x text-warning animate-pulse"></i>
+            </div>
+            <h1 class="display-2 hero-title mb-3">
+                Welcome to <span class="text-warning">Greed Island</span>
+            </h1>
+            <p class="lead hero-subtitle mb-4">
+                Discover, collect, and create magical cards from the legendary Hunter x Hunter game!
+            </p>
+            <div class="hero-buttons">
+                <a asp-controller="Cards" asp-action="Index" class="btn btn-warning btn-lg me-3 hero-btn">
+                    <i class="fas fa-layer-group me-2"></i>
+                    Explore Collection
+                </a>
+                <a asp-controller="Cards" asp-action="Create" class="btn btn-outline-warning btn-lg hero-btn">
+                    <i class="fas fa-plus me-2"></i>
+                    Create New Card
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+        <div class="container">
+            <h2 class="text-center mb-5">
+                <i class="fas fa-magic text-warning me-2"></i>
+                What Makes Greed Island Special?
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card h-100 text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-cards-blank fa-3x text-primary"></i>
+                        </div>
+                        <h4 class="feature-title">Collect Rare Cards</h4>
+                        <p class="feature-description">
+                            Discover cards ranging from Common to SS rarity, each with unique abilities and beautiful artwork inspired by Hunter x Hunter characters.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100 text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-user-friends fa-3x text-success"></i>
+                        </div>
+                        <h4 class="feature-title">Create & Share</h4>
+                        <p class="feature-description">
+                            Design your own custom Greed Island cards with your favorite Hunter x Hunter characters and share them with the community.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card h-100 text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-trophy fa-3x text-warning"></i>
+                        </div>
+                        <h4 class="feature-title">Hunter Experience</h4>
+                        <p class="feature-description">
+                            Experience the thrill of the Greed Island game with authentic card types: Spells, Items, Weapons, and more!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Call to Action -->
+    <div class="cta-section text-center">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Start Your Hunter Journey?</h2>
+            <p class="cta-subtitle">Start exploring and creating magical Greed Island cards!</p>
+            <div class="cta-buttons">
+                <a asp-controller="Cards" asp-action="Index" class="btn btn-success btn-lg me-3 cta-btn">
+                    <i class="fas fa-rocket me-2"></i>
+                    Start Collecting Now
+                </a>
+                <a asp-controller="Cards" asp-action="Create" class="btn btn-outline-light btn-lg cta-btn">
+                    <i class="fas fa-plus me-2"></i>
+                    Create Your First Card
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

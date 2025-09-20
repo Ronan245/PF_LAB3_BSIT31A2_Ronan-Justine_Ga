@@ -1,0 +1,365 @@
+@model PF_LAB3_BSIT31A2_Ronan_Justine_Ga.Models.Card
+
+@{
+    ViewData["Title"] = $"Edit - {Model.Name}";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card greed-island-form-card shadow-lg">
+                <div class="card-header bg-info text-white text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-edit"></i>
+                        Edit Greed Island Card
+                    </h2>
+                    <p class="mb-0 mt-2">Modify card: <strong>@Model.Name</strong> (#@Model.CardNumber)</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- TODO: Create edit form with populated fields -->
+                    <!-- INSTRUCTION: Pre-populate all fields with existing data and include hidden fields for tracking -->
+                    <form asp-action="Edit" method="post" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        <!-- Hidden fields for tracking -->
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="DateCreated" />
+                        <input type="hidden" asp-for="UserId" />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- TODO: Editable Card Name field -->
+                                <!-- INSTRUCTION: Allow users to modify the card name with validation -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Name" class="form-label">
+                                        <i class="fas fa-signature"></i> Card Name *
+                                    </label>
+                                    <input asp-for="Name" class="form-control form-control-lg" placeholder="e.g., Angel's Breath" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                    <small class="form-text text-muted">Current name will be updated</small>
+                                </div>
+
+                                <!-- TODO: Editable Character field -->
+                                <!-- INSTRUCTION: Allow modification of associated character -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Character" class="form-label">
+                                        <i class="fas fa-user"></i> Character *
+                                    </label>
+                                    <input asp-for="Character" class="form-control" placeholder="e.g., Gon Freecss" />
+                                    <span asp-validation-for="Character" class="text-danger"></span>
+                                    <small class="form-text text-muted">Which Hunter x Hunter character uses this card?</small>
+                                </div>
+
+                                <!-- TODO: Editable Card Number field -->
+                                <!-- INSTRUCTION: Allow changing card number but warn about uniqueness -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="CardNumber" class="form-label">
+                                        <i class="fas fa-hashtag"></i> Card Number *
+                                    </label>
+                                    <input asp-for="CardNumber" class="form-control" type="number" min="1" max="999" />
+                                    <span asp-validation-for="CardNumber" class="text-danger"></span>
+                                    <small class="form-text text-muted">Must be unique (1-999)</small>
+                                </div>
+
+                                <!-- TODO: Editable Image URL field -->
+                                <!-- INSTRUCTION: Show current image if exists, allow changing URL -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="ImageUrl" class="form-label">
+                                        <i class="fas fa-image"></i> Image URL
+                                    </label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                    {
+                                        <small class="form-text text-success">
+                                            <i class="fas fa-check"></i> Current image: 
+                                            <a href="@Model.ImageUrl" target="_blank">View Current</a>
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <small class="form-text text-muted">Optional: Add image URL</small>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- TODO: Editable Rarity selection -->
+                                <!-- INSTRUCTION: Show current rarity as selected, allow changing -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Rarity" class="form-label">
+                                        <i class="fas fa-star"></i> Rarity *
+                                        <span class="badge @GetCurrentRarityBadge(Model.Rarity) ms-2">Current: @Model.Rarity</span>
+                                    </label>
+                                    <select asp-for="Rarity" class="form-select">
+                                        <option value="">Select Rarity</option>
+                                        <option value="SS">SS - Extremely Rare</option>
+                                        <option value="S">S - Super Rare</option>
+                                        <option value="A">A - Rare</option>
+                                        <option value="B">B - Uncommon</option>
+                                        <option value="C">C - Common</option>
+                                    </select>
+                                    <span asp-validation-for="Rarity" class="text-danger"></span>
+                                </div>
+
+                                <!-- TODO: Editable Type selection -->
+                                <!-- INSTRUCTION: Show current type as selected, allow changing -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Type" class="form-label">
+                                        <i class="fas fa-tags"></i> Card Type *
+                                        <span class="badge @GetCurrentTypeBadge(Model.Type) ms-2">Current: @Model.Type</span>
+                                    </label>
+                                    <select asp-for="Type" class="form-select">
+                                        <option value="">Select Type</option>
+                                        <option value="Spell">Spell</option>
+                                        <option value="Item">Item</option>
+                                        <option value="Weapon">Weapon</option>
+                                        <option value="Armor">Armor</option>
+                                        <option value="Tool">Tool</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span asp-validation-for="Type" class="text-danger"></span>
+                                </div>
+
+                                <!-- TODO: Editable Effect field -->
+                                <!-- INSTRUCTION: Allow modifying the card's magical effect -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Effect" class="form-label">
+                                        <i class="fas fa-magic"></i> Card Effect
+                                    </label>
+                                    <textarea asp-for="Effect" class="form-control" rows="3" placeholder="Describe the magical effect of this card..."></textarea>
+                                    <span asp-validation-for="Effect" class="text-danger"></span>
+                                    <small class="form-text text-muted">What does this card do when used?</small>
+                                </div>
+
+                                <!-- TODO: Show creation info -->
+                                <!-- INSTRUCTION: Display when the card was originally created (read-only info) -->
+                                <div class="form-group mb-3">
+                                    <label class="form-label text-muted">
+                                        <i class="fas fa-info-circle"></i> Card Info
+                                    </label>
+                                    <div class="alert alert-light">
+                                        <small>
+                                            <strong>Created:</strong> @Model.DateCreated.ToString("MMM dd, yyyy 'at' hh:mm tt")<br/>
+                                            <strong>Card ID:</strong> #@Model.Id
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TODO: Editable Description field spanning full width -->
+                        <!-- INSTRUCTION: Large text area for detailed card description -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-scroll"></i> Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Provide a detailed description of this card's background, lore, and usage..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <small class="form-text text-muted">Update the story behind this card</small>
+                        </div>
+
+                        <!-- TODO: Form action buttons -->
+                        <!-- INSTRUCTION: Include Save, Cancel, and View Details buttons -->
+                        <div class="card-footer bg-light text-center">
+                            <div class="btn-group btn-group-lg" role="group">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-info">
+                                    <i class="fas fa-eye"></i> View Details
+                                </a>
+                                <a asp-action="Index" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    // TODO: Helper methods for showing current values
+    // INSTRUCTION: These methods help display the current values with appropriate styling
+    public string GetCurrentRarityBadge(string rarity)
+    {
+        return rarity?.ToUpper() switch
+        {
+            "SS" => "badge-warning",
+            "S" => "badge-secondary",
+            "A" => "badge-info",
+            "B" => "badge-success",
+            "C" => "badge-primary",
+            _ => "badge-light text-dark"
+        };
+    }
+
+    public string GetCurrentTypeBadge(string type)
+    {
+        return type?.ToLower() switch
+        {
+            "spell" => "badge-primary",
+            "item" => "badge-success",
+            "weapon" => "badge-danger",
+            "armor" => "badge-warning",
+            _ => "badge-secondary"
+        };
+    }
+}
+
+<!-- TODO: Add client-side validation and change detection -->
+<!-- INSTRUCTION: Include validation scripts and detect when user makes changes -->
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        $(document).ready(function() {
+            // Track original values to detect changes
+            var originalValues = {};
+            $('input, select, textarea').each(function() {
+                originalValues[this.name] = $(this).val();
+            });
+
+            // Highlight changed fields
+            $('input, select, textarea').on('change', function() {
+                var fieldName = this.name;
+                var currentValue = $(this).val();
+                var $formGroup = $(this).closest('.form-group');
+                
+                if (originalValues[fieldName] !== currentValue) {
+                    $formGroup.addClass('field-changed');
+                } else {
+                    $formGroup.removeClass('field-changed');
+                }
+            });
+
+            // Confirm before leaving if changes were made
+            var hasChanges = false;
+            $('input, select, textarea').on('change', function() {
+                hasChanges = true;
+            });
+
+            $('form').on('submit', function() {
+                hasChanges = false; // Don't warn if submitting
+            });
+
+            $(window).on('beforeunload', function() {
+                if (hasChanges) {
+                    return "You have unsaved changes. Are you sure you want to leave?";
+                }
+            });
+
+            // Form validation
+            $('form').on('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                $(this).addClass('was-validated');
+            });
+        });
+    </script>
+}
+
+<style>
+    /* TODO: Add styling for edit form with change indicators */
+    /* INSTRUCTION: Visual feedback for modified fields and current values */
+    .greed-island-form-card {
+        border: 3px solid #17a2b8;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        margin: 2rem 0;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #17a2b8;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #17a2b8;
+        box-shadow: 0 0 0 0.2rem rgba(23, 162, 184, 0.25);
+    }
+
+    .form-control-lg {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+
+    .btn-group-lg > .btn {
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    .card-footer {
+        border-top: 2px solid #17a2b8;
+        padding: 1.5rem;
+    }
+
+    /* Change indicator styling */
+    .field-changed .form-control,
+    .field-changed .form-select {
+        border-color: #ffc107;
+        background-color: rgba(255, 193, 7, 0.1);
+    }
+
+    .field-changed .form-label::after {
+        content: " ✏️";
+        font-size: 0.8em;
+    }
+
+    .alert-light {
+        background-color: rgba(23, 162, 184, 0.1);
+        border-color: rgba(23, 162, 184, 0.2);
+    }
+
+    /* Current value badges */
+    .form-label .badge {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    /* Icon styling */
+    .form-label i {
+        margin-right: 0.5rem;
+        color: #17a2b8;
+    }
+
+    /* Validation styling */
+    .was-validated .form-control:valid {
+        border-color: #28a745;
+    }
+
+    .was-validated .form-control:invalid {
+        border-color: #dc3545;
+    }
+
+    .text-danger {
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .text-success {
+        color: #28a745 !important;
+    }
+
+    .text-success a {
+        color: #1e7e34;
+        text-decoration: underline;
+    }
+</style>

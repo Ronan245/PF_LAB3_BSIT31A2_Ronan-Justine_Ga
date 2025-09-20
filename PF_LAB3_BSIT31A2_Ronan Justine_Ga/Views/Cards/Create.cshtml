@@ -1,0 +1,259 @@
+@model PF_LAB3_BSIT31A2_Ronan_Justine_Ga.Models.Card
+
+@{
+    ViewData["Title"] = "Create New Card";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card greed-island-form-card shadow-lg">
+                <div class="card-header bg-warning text-dark text-center py-4">
+                    <h2 class="mb-0">
+                        <i class="fas fa-plus-circle"></i>
+                        Create New Greed Island Card
+                    </h2>
+                    <p class="mb-0 mt-2">Add a new card to your collection</p>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- TODO: Create form with all required fields -->
+                    <!-- INSTRUCTION: Use ASP.NET Core form helpers and include proper validation -->
+                    <form asp-action="Create" method="post" class="needs-validation" novalidate>
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <!-- TODO: Card Name field -->
+                                <!-- INSTRUCTION: Make this a required field with proper validation attributes -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Name" class="form-label">
+                                        <i class="fas fa-signature"></i> Card Name *
+                                    </label>
+                                    <input asp-for="Name" class="form-control form-control-lg" placeholder="e.g., Angel's Breath" />
+                                    <span asp-validation-for="Name" class="text-danger"></span>
+                                    <small class="form-text text-muted">Enter the name of your Greed Island card</small>
+                                </div>
+
+                                <!-- TODO: Character field -->
+                                <!-- INSTRUCTION: Allow users to specify which Hunter x Hunter character this card belongs to -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Character" class="form-label">
+                                        <i class="fas fa-user"></i> Character *
+                                    </label>
+                                    <input asp-for="Character" class="form-control" placeholder="e.g., Gon Freecss" />
+                                    <span asp-validation-for="Character" class="text-danger"></span>
+                                    <small class="form-text text-muted">Which Hunter x Hunter character uses this card?</small>
+                                </div>
+
+                                <!-- TODO: Card Number field -->
+                                <!-- INSTRUCTION: Make this a numeric field with validation for uniqueness -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="CardNumber" class="form-label">
+                                        <i class="fas fa-hashtag"></i> Card Number *
+                                    </label>
+                                    <input asp-for="CardNumber" class="form-control" type="number" min="1" max="999" placeholder="001" />
+                                    <span asp-validation-for="CardNumber" class="text-danger"></span>
+                                    <small class="form-text text-muted">Unique number between 1-999</small>
+                                </div>
+
+                                <!-- TODO: Image URL field -->
+                                <!-- INSTRUCTION: Optional field for card image -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="ImageUrl" class="form-label">
+                                        <i class="fas fa-image"></i> Image URL
+                                    </label>
+                                    <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+                                    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                    <small class="form-text text-muted">Optional: Link to card image</small>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <!-- TODO: Rarity selection -->
+                                <!-- INSTRUCTION: Create dropdown with predefined rarity levels -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Rarity" class="form-label">
+                                        <i class="fas fa-star"></i> Rarity *
+                                    </label>
+                                    <select asp-for="Rarity" class="form-select">
+                                        <option value="">Select Rarity</option>
+                                        <option value="SS">SS - Extremely Rare</option>
+                                        <option value="S">S - Super Rare</option>
+                                        <option value="A">A - Rare</option>
+                                        <option value="B">B - Uncommon</option>
+                                        <option value="C">C - Common</option>
+                                    </select>
+                                    <span asp-validation-for="Rarity" class="text-danger"></span>
+                                </div>
+
+                                <!-- TODO: Type selection -->
+                                <!-- INSTRUCTION: Create dropdown with card types -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Type" class="form-label">
+                                        <i class="fas fa-tags"></i> Card Type *
+                                    </label>
+                                    <select asp-for="Type" class="form-select">
+                                        <option value="">Select Type</option>
+                                        <option value="Spell">Spell</option>
+                                        <option value="Item">Item</option>
+                                        <option value="Weapon">Weapon</option>
+                                        <option value="Armor">Armor</option>
+                                        <option value="Tool">Tool</option>
+                                        <option value="Food">Food</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                    <span asp-validation-for="Type" class="text-danger"></span>
+                                </div>
+
+                                <!-- TODO: Effect field -->
+                                <!-- INSTRUCTION: Text area for describing the card's magical effect -->
+                                <div class="form-group mb-3">
+                                    <label asp-for="Effect" class="form-label">
+                                        <i class="fas fa-magic"></i> Card Effect
+                                    </label>
+                                    <textarea asp-for="Effect" class="form-control" rows="3" placeholder="Describe the magical effect of this card..."></textarea>
+                                    <span asp-validation-for="Effect" class="text-danger"></span>
+                                    <small class="form-text text-muted">What does this card do when used?</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TODO: Description field spanning full width -->
+                        <!-- INSTRUCTION: Large text area for detailed card description -->
+                        <div class="form-group mb-4">
+                            <label asp-for="Description" class="form-label">
+                                <i class="fas fa-scroll"></i> Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Provide a detailed description of this card's background, lore, and usage..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                            <small class="form-text text-muted">Tell the story behind this card</small>
+                        </div>
+
+                        <!-- TODO: Form action buttons -->
+                        <!-- INSTRUCTION: Include Create and Cancel buttons with proper styling -->
+                        <div class="card-footer bg-light text-center">
+                            <div class="btn-group btn-group-lg" role="group">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fas fa-save"></i> Create Card
+                                </button>
+                                <a asp-action="Index" class="btn btn-secondary">
+                                    <i class="fas fa-times"></i> Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TODO: Add client-side validation script -->
+<!-- INSTRUCTION: Include validation scripts for immediate feedback to users -->
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Custom JavaScript for enhanced form experience
+        $(document).ready(function() {
+            // Preview image when URL is entered
+            $('#ImageUrl').on('change', function() {
+                var url = $(this).val();
+                if (url) {
+                    // You can add image preview functionality here
+                    console.log('Image URL changed to:', url);
+                }
+            });
+
+            // Form validation feedback
+            $('form').on('submit', function(e) {
+                if (!this.checkValidity()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                $(this).addClass('was-validated');
+            });
+        });
+    </script>
+}
+
+<style>
+    /* TODO: Add custom styling for the form */
+    /* INSTRUCTION: Make the form look magical and fitting for Greed Island theme */
+    .greed-island-form-card {
+        border: 3px solid #DAA520;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        margin: 2rem 0;
+    }
+
+    .form-label {
+        font-weight: bold;
+        color: #B8860B;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        transition: border-color 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #DAA520;
+        box-shadow: 0 0 0 0.2rem rgba(218, 165, 32, 0.25);
+    }
+
+    .form-control-lg {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+
+    .btn-group-lg > .btn {
+        padding: 0.75rem 2rem;
+        font-size: 1.1rem;
+        font-weight: bold;
+    }
+
+    .card-footer {
+        border-top: 2px solid #DAA520;
+        padding: 1.5rem;
+    }
+
+    .form-group {
+        position: relative;
+    }
+
+    .form-text {
+        font-size: 0.85rem;
+        font-style: italic;
+    }
+
+    /* Validation styling */
+    .was-validated .form-control:valid {
+        border-color: #28a745;
+    }
+
+    .was-validated .form-control:invalid {
+        border-color: #dc3545;
+    }
+
+    .text-danger {
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    /* Icon styling */
+    .form-label i {
+        margin-right: 0.5rem;
+        color: #DAA520;
+    }
+
+    /* Card header styling */
+    .card-header h2 {
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+</style>
